@@ -1,8 +1,10 @@
 package com.algaworks.algadelivery.delivery.trancking.domain.model;
 
-import lombok.EqualsAndHashCode;
+import lombok.*;
 
 @EqualsAndHashCode
+@AllArgsConstructor
+@Builder
 public class ContactPoint {
     private String zipCode;
     private String street;
