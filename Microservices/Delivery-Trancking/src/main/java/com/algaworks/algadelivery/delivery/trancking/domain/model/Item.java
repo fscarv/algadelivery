@@ -1,12 +1,12 @@
 package com.algaworks.algadelivery.delivery.trancking.domain.model;
 
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.UUID;
 
 @NoArgsConstructor(access = lombok.AccessLevel.PACKAGE)
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
+@Setter(AccessLevel.PRIVATE)
 public class Item {
 
     @EqualsAndHashCode.Include
@@ -16,9 +16,9 @@ public class Item {
 
     static Item brandNew(String name, Integer quantity) {
         Item item = new Item();
-        item.id = UUID.randomUUID();
-        item.name = name;
-        item.quantity = quantity;
+        item.setId(UUID.randomUUID());
+        item.setName(name);
+        item.setQuantity(quantity);
         return item;
     }
 }

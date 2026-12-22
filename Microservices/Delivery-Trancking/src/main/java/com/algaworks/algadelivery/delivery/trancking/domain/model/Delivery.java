@@ -8,6 +8,8 @@ import java.util.*;
 
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
+@Setter(AccessLevel.PRIVATE)
+@Getter
 public class Delivery {
 
     @EqualsAndHashCode.Include
@@ -34,12 +36,16 @@ public class Delivery {
 
     public static Delivery draft() {
         Delivery delivery = new Delivery();
-        delivery.id = UUID.randomUUID();
-        delivery.status = DeliveryStatus.DRAFT;
-        delivery.totalItems  = 0;
-        delivery.totalCost = BigDecimal.ZERO;
-        delivery.courierPayout = BigDecimal.ZERO;
-        delivery.distanceFee = BigDecimal.ZERO;
+        delivery.setId(UUID.randomUUID());
+        delivery.setStatus(DeliveryStatus.DRAFT);
+        delivery.setTotalItems(0);
+        delivery.setTotalCost(BigDecimal.ZERO);
+        delivery.setCourierPayout(BigDecimal.ZERO);
+        delivery.setDistanceFee(BigDecimal.ZERO);
         return delivery;
+    }
+
+    public List<Item> getItems() {
+        return Collections.unmodifiableList(items);
     }
 }
