@@ -4,7 +4,7 @@ import lombok.*;
 
 import java.util.UUID;
 
-@NoArgsConstructor(access = lombok.AccessLevel.PACKAGE)
+@NoArgsConstructor(access = AccessLevel.PACKAGE)
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Setter(AccessLevel.PRIVATE)
 @Getter
@@ -13,6 +13,7 @@ public class Item {
     @EqualsAndHashCode.Include
     private UUID id;
     private String name;
+
     @Setter(AccessLevel.PACKAGE)
     private Integer quantity;
 

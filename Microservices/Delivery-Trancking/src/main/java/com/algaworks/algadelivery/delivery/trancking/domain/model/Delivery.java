@@ -74,6 +74,7 @@ public class Delivery {
 
     public void editPreparationDetails(PreparatingDetails details) {
         verifyIfCanBeEdited();
+
         setSender(details.getSender());
         setRecipient(details.getRecipient());
         setDistanceFee(details.getDistanceFee());
@@ -85,8 +86,8 @@ public class Delivery {
 
     public void place() {
         verifyIfCanBePlaced();
-        setStatus(DeliveryStatus.WAITING_FOR_COURIER);
-        setPlacedAt(OffsetDateTime.now());
+        this.setStatus(DeliveryStatus.WAITING_FOR_COURIER);
+        this.setPlacedAt(OffsetDateTime.now());
     }
 
     public void pickUp(UUID courierId) {
@@ -115,7 +116,7 @@ public class Delivery {
         if (!isFilled()) {
             throw new DomainException();
         }
-        if (getStatus().equals(DeliveryStatus.DRAFT)) {
+        if (!getStatus().equals(DeliveryStatus.DRAFT)) {
             throw new DomainException();
         }
     }
