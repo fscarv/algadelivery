@@ -37,4 +37,23 @@ public class Courier {
         courier.setFullFilledDeliveriesQuantity(0);
         return courier;
     }
+
+    public void assign(UUID deliveryId) {
+        this.pendingDeliveries.add(
+                AssignedDelivery.pending(deliveryId)
+        );
+        this.pendingDeliveriesQuantity++;
+    }
+
+    public void fullFill(UUID deliveryId) {
+        AssignedDelivery delivery = this.pendingDeliveries
+                .stream()
+                .filter(d -> d.getId().equals(deliveryId))
+                .findFirst().orElseThrow();
+        this.pendingDeliveries.remove(delivery);
+
+        this.pendingDeliveriesQuantity--;
+        this.fullFilledDeliveriesQuantity++;
+        this.lastFullFilledDeliveryAt = OffsetDateTime.now();
+    }
 }
