@@ -1,16 +1,19 @@
 package com.algaworks.algadelivery.courier.management.domain.model;
 
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.OffsetDateTime;
 import java.util.*;
 
+@Entity
 @Getter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
 @Setter(AccessLevel.PRIVATE)
 public class Courier {
 
+    @Id
     @EqualsAndHashCode.Include
     private UUID id;
 
@@ -23,6 +26,8 @@ public class Courier {
     private Integer fullFilledDeliveriesQuantity;
     private Integer pendingDeliveriesQuantity;
     private OffsetDateTime lastFullFilledDeliveryAt;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "courier")
     private List<AssignedDelivery> pendingDeliveries = new ArrayList<>();
     public List<AssignedDelivery> getPendingDeliveries() {
         return Collections.unmodifiableList(this.pendingDeliveries);
@@ -40,7 +45,7 @@ public class Courier {
 
     public void assign(UUID deliveryId) {
         this.pendingDeliveries.add(
-                AssignedDelivery.pending(deliveryId)
+                AssignedDelivery.pending(deliveryId, this)
         );
         this.pendingDeliveriesQuantity++;
     }
